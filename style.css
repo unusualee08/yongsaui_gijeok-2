@@ -1,0 +1,23 @@
+@font-face { font-family: 'Pixel', src: local('Courier New'); }
+body { margin:0; font-family: 'Pixel', monospace; background: linear-gradient(#eaf7ec,#dff3e6); color:#123; }
+.container { max-width:980px; margin:0 auto; padding:18px; }
+.topbar { background: linear-gradient(#1b5126,#14401b); color:#fff; padding:10px 0; text-align:center; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+.logo { font-size:28px; color:#fff; margin-bottom:8px; text-shadow:0 2px 4px rgba(0,0,0,0.2); }
+.center-wrap { text-align:center; padding:40px 16px; }
+.wood-btn { background: url('/static/img/wood.png'); background-size:cover; border:2px solid #6b4a2d; padding:12px 28px; color:#fff; font-weight:800; font-size:20px; border-radius:8px; box-shadow: 0 6px 14px rgba(0,0,0,0.2); }
+.hero-pixel { width:96px; height:96px; margin:12px auto; background-image: url('/static/img/hero_pixel.png'); background-size:contain; }
+.hero-pixel.big { width:160px; height:160px; }
+.small-note { color:#225; margin-top:8px; }
+.panel { background: rgba(255,255,255,0.6); border-radius:10px; padding:12px; box-shadow:0 6px 18px rgba(0,0,0,0.08); }
+.goal-form input, .goal-form textarea { padding:8px; border-radius:6px; border:1px solid #cfd; }
+.btn { background: #4caf50; color:#fff; padding:8px 12px; border-radius:6px; border:none; cursor:pointer; font-weight:700; }
+.goals { display:flex; flex-wrap:wrap; gap:12px; margin-top:12px; }
+.quest-card { background: linear-gradient(#fff,#f0fff0); border:1px solid #cde; padding:10px; border-radius:8px; width:calc(50% - 12px); }
+.scene { position:relative; padding:18px; border-radius:10px; background: linear-gradient(#dff6e3,#cfeedd); min-height:320px; }
+.hero-area { position:relative; text-align:center; padding-top:20px; }
+.speech { display:inline-block; background:#fff; padding:8px 12px; border-radius:8px; border:2px solid #a3d39c; cursor:pointer; box-shadow:0 6px 10px rgba(0,0,0,0.1); }
+.hud { margin-top:12px; display:flex; gap:12px; justify-content:space-between; }
+.modal { display:none; position:fixed; inset:0; background: rgba(0,0,0,0.4); justify-content:center; align-items:center; }
+.modal-content { background:#fff; padding:16px; border-radius:10px; width:90%; max-width:420px; }
+.magic-timer { font-family: monospace; font-size:28px; color:#0a3; }
+.foot { text-align:center; margin-top:18px; color:#2b5; }

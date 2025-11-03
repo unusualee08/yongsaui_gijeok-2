@@ -1,0 +1,51 @@
+{% extends "start_base.html" %}
+{% block content %}
+<div class="scene">
+  <div class="forest-bg"></div>
+  <div class="hero-area">
+    <div class="hero-pixel"></div>
+    <div class="speech" onclick="openQuest()">
+      용사여, 오늘의 목표에 도전하라!
+    </div>
+  </div>
+  <div class="hud">
+    <div>Lv.{{ level }} • EXP {{ exp }}/5</div>
+    <div>스트릭: {{ streak }}일</div>
+    <div>총점: {{ goal.total_score }}</div>
+  </div>
+</div>
+
+<div id="questModal" class="modal">
+  <div class="modal-content">
+    <h3>오늘의 도전</h3>
+    <form id="questForm" action="{{ url_for('mark_day', goal_id=goal.id) }}" method="post">
+      <input type="hidden" name="action" value="success">
+      <input type="hidden" name="date" value="{{ today.isoformat() }}">
+      <label>일기 (오늘의 성과)</label>
+      <textarea name="note" required></textarea>
+      <label>아쉬운 점 (AI 서브퀘스트 생성 재료)</label>
+      <textarea name="regret"></textarea>
+      <label>목표 시간 (분)</label>
+      <input name="target_minutes" id="targetMinutes" type="number" value="25" min="1">
+      <div class="modal-actions">
+        <button type="button" class="btn" onclick="closeQuest()">취소</button>
+        <button type="button" class="btn" id="startTimerBtn">⏱ 도전 시작</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+function openQuest(){ document.getElementById('questModal').style.display='block'; }
+function closeQuest(){ document.getElementById('questModal').style.display='none'; }
+
+document.getElementById('startTimerBtn').addEventListener('click', ()=>{
+  const form = document.getElementById('questForm');
+  const formData = new FormData(form);
+  const note = formData.get('note').trim();
+  if(!note){ alert('일기를 작성하세요.'); return; }
+  const mins = parseInt(formData.get('target_minutes')) || 25;
+  fetch('/api/start_timer',{method:'POST',headers:{'Content-Type':'application/json'},body: JSON.stringify({goal_id: {{ goal.id }}, date:'{{ today.isoformat() }}', target_seconds: mins*60})}).then(r=>r.json()).then(()=>{ closeQuest(); location.reload(); });
+});
+</script>
+{% endblock %}

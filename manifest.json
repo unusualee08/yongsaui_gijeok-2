@@ -1,0 +1,11 @@
+{
+  "name": "용사의 기적",
+  "short_name": "용사의 기적",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#eaf7ec",
+  "theme_color": "#2e7d32",
+  "icons": [
+    { "src": "/static/img/hero_pixel.png", "sizes": "192x192", "type": "image/png"}
+  ]
+}
